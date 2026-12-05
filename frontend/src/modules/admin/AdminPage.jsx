@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { NAVIGATION_TABS } from './data/mockUdintData';
-import { useUdintAdmin } from './hooks/useUdintAdmin';
-import AltaEdicionEstados from './pages/AltaEdicionEstados';
-import AltaUsuarios from './pages/AltaUsuarios';
-import ConsultaAuditoria from './pages/ConsultaAuditoria';
-import GestionPersonal from './pages/GestionPersonal';
-import PanelCasos from './pages/PanelCasos';
+import { NAVIGATION_TABS } from "../../data/mockUdintData";
+import { useUdintAdmin } from "../../hooks/useUdintAdmin";
+import AltaEdicionEstados from "../../pages/AltaEdicionEstados";
+import AltaUsuarios from "../../pages/AltaUsuarios";
+import ConsultaAuditoria from "../../pages/ConsultaAuditoria";
+import GestionPersonal from "../../pages/GestionPersonal";
+import PanelCasos from "../../pages/PanelCasos";
 
 export function App() {
   const [activeTab, setActiveTab] = useState('panel-casos');
