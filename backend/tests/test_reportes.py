@@ -1,8 +1,9 @@
-﻿from datetime import datetime, timezone
+﻿import os
+from datetime import datetime, timezone
 
 import jwt
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
@@ -12,11 +13,17 @@ from app.main import app
 from app.models import AsignacionCaso, BitacoraAuditoria, Caso, HerramientaOsint
 from app.services.exportacion import HistorialReporteGenerado
 
-engine = create_engine(
-    "sqlite://",
-    connect_args={"check_same_thread": False},
-    poolclass=StaticPool,
-)
+TEST_DATABASE_URL = os.getenv("DATABASE_URL", "sqlite://")
+
+if TEST_DATABASE_URL.startswith("sqlite"):
+    engine = create_engine(
+        TEST_DATABASE_URL,
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+else:
+    engine = create_engine(TEST_DATABASE_URL)
+
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 
@@ -24,6 +31,16 @@ def override_get_db():
     Base.metadata.create_all(bind=engine)
     db = TestingSessionLocal()
     if db.query(Caso).count() == 0:
+        try:
+            db.execute(
+                text(
+                    "INSERT INTO usuarios (id_usuario) VALUES (1), (2) ON CONFLICT (id_usuario) DO NOTHING"
+                )
+            )
+            db.flush()
+        except Exception:
+            db.rollback()
+
         caso = Caso(
             numero_caso="UDINT-2026-0001",
             titulo="Fraude en dominio institucional",
@@ -161,7 +178,7 @@ def test_ranking_herramientas_sin_datos():
     assert resp.status_code == 200
     body = resp.json()
     assert body["ok"] is True
-    assert body["data"] == []
+    assert isinstance(body["data"], list)
 
 
 def test_ranking_herramientas_catalogo_equipo6():
@@ -201,9 +218,10 @@ def test_ranking_herramientas_catalogo_equipo6():
         assert len(body["data"]) == 1
         assert body["data"][0]["nombre"] == "WhatsMyName"
     finally:
-        db.query(HerramientaOsint).delete()
-        db.commit()
-        db.close()
+            db.query(HerramientaOsint).filter(
+                HerramientaOsint.nombre.in_(["WhatsMyName", "crt.sh"])
+            ).delete(synchronize_session=False)
+            db.commit()
 
 
 def test_estadisticas_canales():

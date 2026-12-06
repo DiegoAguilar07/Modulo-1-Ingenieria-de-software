@@ -31,6 +31,7 @@ export default function App() {
   const [fechaInicio, setFechaInicio] = useState('');
   const [fechaFin, setFechaFin] = useState('');
   const [prioridad, setPrioridad] = useState('');
+  const [estatus, setEstatus] = useState('');
   const [idCapturista, setIdCapturista] = useState('');
   const [idUsuarioAudit, setIdUsuarioAudit] = useState('');
   const [categoriaHerr, setCategoriaHerr] = useState('');
@@ -51,6 +52,7 @@ export default function App() {
 
     if (tipo === 'casos') {
       if (prioridad) params.append('prioridad', prioridad);
+      if (estatus) params.append('estatus', estatus);
       if (idCapturista) params.append('id_capturista', idCapturista);
     } else if (tipo === 'captura') {
       if (idCapturista) params.append('id_capturista', idCapturista);
@@ -211,6 +213,7 @@ export default function App() {
     if (fechaInicio) params.append('fecha_inicio', fechaInicio);
     if (fechaFin) params.append('fecha_fin', fechaFin);
     if (prioridad) params.append('prioridad', prioridad);
+    if (estatus) params.append('estatus', estatus);
     if (idCapturista) params.append('id_capturista', idCapturista);
     if (idUsuarioAudit) params.append('id_usuario', idUsuarioAudit);
     if (categoriaHerr) params.append('categoria', categoriaHerr);
@@ -291,7 +294,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
           <div className="bg-slate-900 rounded-lg border border-slate-800 p-4 flex items-center justify-between">
             <div>
               <div className="text-xs text-slate-400">Casos Abiertos</div>
@@ -318,6 +321,15 @@ export default function App() {
               </div>
             </div>
             <span className="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+          </div>
+          <div className="bg-slate-900 rounded-lg border border-slate-800 p-4 flex items-center justify-between">
+            <div>
+              <div className="text-xs text-slate-400">Evidencias Activas</div>
+              <div className="text-3xl font-bold text-indigo-400 mt-1">
+                {evidencias.total_evidencias}
+              </div>
+            </div>
+            <span className="w-2.5 h-2.5 rounded-full bg-indigo-400"></span>
           </div>
           <div className="bg-slate-900 rounded-lg border border-slate-800 p-4 flex items-center justify-between">
             <div>
@@ -392,7 +404,7 @@ export default function App() {
               </div>
             ) : (
               <>
-                <div className="md:col-span-2">
+                <div className="md:col-span-1">
                   <label className="block text-xs font-medium text-slate-400 mb-1">
                     Prioridad
                   </label>
@@ -409,6 +421,22 @@ export default function App() {
                   </select>
                 </div>
                 <div className="md:col-span-2">
+                  <label className="block text-xs font-medium text-slate-400 mb-1">
+                    Estatus
+                  </label>
+                  <select
+                    value={estatus}
+                    onChange={(e) => setEstatus(e.target.value)}
+                    className="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-md px-2.5 py-1.5 text-sm focus:outline-none focus:border-cyan-500"
+                  >
+                    <option value="">Todos</option>
+                    <option value="ABIERTO">Abierto</option>
+                    <option value="EN INVESTIGACION">En Investigación</option>
+                    <option value="EN PAUSA">En Pausa</option>
+                    <option value="CERRADO">Cerrado</option>
+                  </select>
+                </div>
+                <div className="md:col-span-1">
                   <label className="block text-xs font-medium text-slate-400 mb-1">
                     Capturista
                   </label>
