@@ -13,7 +13,9 @@ Este set las adapta al español y agrega más tipos de entidad.
 | `json/*.json` | Definiciones de campos usadas por el formulario frontend y servidas por el endpoint de plantillas del backend. |
 | `json/00_indice.json` | Lista de plantillas, tipos de dato permitidos, expresiones regulares de validación (RF-06) e integración con la API de casos. |
 | `INTEGRACION_API_CASOS.md` | Cómo se conectan las plantillas con la API de casos del Equipo 3, reglas, faltantes del contrato y cómo probar con el mock. |
-| `referencias/openapi_casos.yaml` | Copia del contrato del Equipo 3, solo para consulta. |
+| `referencias/openapi_casos.yaml` | Copia del contrato de casos del Equipo 3, solo para consulta. |
+| `referencias/openapi_capturista.json` | Snapshot OpenAPI de las rutas actuales de Capturista (Equipo 5). |
+| `referencias/INTEGRACION_EQ04_EQ05.md` | Contrato, ejemplo de plantilla, compatibilidad de entidades y requisitos propuestos para la API de evidencias del Equipo 4. |
 
 ## Ubicación en la aplicación
 
@@ -41,6 +43,13 @@ Todos requieren autenticación y un usuario con rol `ADMINISTRADOR`, `CAPTURISTA
 `127.0.0.1` solo es accesible desde la computadora donde corre el backend; para integrar
 otros equipos, reemplazarlo por la URL del servidor compartido. No compartir tokens ni
 credenciales.
+
+Para compartir el contrato enfocado del módulo, usar
+[`referencias/openapi_capturista.json`](./referencias/openapi_capturista.json); el backend
+también genera el OpenAPI integrado en `/openapi.json`. Un ejemplo completo de plantilla es
+[`json/01_persona.json`](./json/01_persona.json). La correspondencia con los doce tipos de
+entidad del Equipo 4 todavía requiere acuerdo; ver
+[`referencias/INTEGRACION_EQ04_EQ05.md`](./referencias/INTEGRACION_EQ04_EQ05.md).
 
 ## Plantillas
 
@@ -74,7 +83,8 @@ Los campos que llegan de otra API traen `"solo_lectura": true` y `"fuente"` (de 
 
 Tipos de dato: `texto`, `texto_largo`, `numero`, `fecha`, `correo`, `telefono`, `url`, `ip`, `lista`
 (con `opciones`), `vinculo` (con `plantilla_destino`; se guarda en `captura_vinculo` y se exporta
-como enlace `[[ ]]`) y `evidencia` (referencia a la API de evidencia del Equipo 4).
+como enlace `[[ ]]`) y `evidencia` (referencia por ID; la consulta a la API del Equipo 4 está
+pendiente de acordar e implementar).
 
 Todas las plantillas comparten:
 
