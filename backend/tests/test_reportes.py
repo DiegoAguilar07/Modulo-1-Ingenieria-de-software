@@ -56,7 +56,7 @@ def override_get_db():
         db.add(
             AsignacionCaso(
                 id_caso=caso.id_caso,
-                id_usuario=2,
+                id_usuario=1,
                 rol_en_caso="CAPTURISTA",
                 id_usuario_asigno=1,
                 activo=True,
