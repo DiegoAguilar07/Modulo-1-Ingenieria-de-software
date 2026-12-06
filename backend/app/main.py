@@ -1,7 +1,16 @@
-﻿from fastapi import FastAPI
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.routers import admin, casos, consultor, reportes, herramientas, usuarios
+from app.routers import (
+    admin,
+    casos,
+    consultor,
+    credenciales,
+    herramientas,
+    notificaciones,
+    reportes,
+    usuarios,
+)
 
 app = FastAPI(
     title="UDINT - Plataforma de Inteligencia OSINT",
@@ -23,8 +32,22 @@ app.include_router(reportes.router)
 app.include_router(herramientas.router)
 app.include_router(consultor.router)
 app.include_router(usuarios.router)
+app.include_router(notificaciones.router)
+app.include_router(credenciales.router)
 
 
 @app.get("/health", tags=["Sistema"])
 def health_check():
-    return {"status": "ok", "modulos": ["casos", "admin", "reportes", "herramientas", "consultor", "usuarios"]}
+    return {
+        "status": "ok",
+        "modulos": [
+            "casos",
+            "admin",
+            "reportes",
+            "herramientas",
+            "consultor",
+            "usuarios",
+            "notificaciones",
+            "credenciales",
+        ],
+    }
