@@ -1,3 +1,4 @@
+import ipaddress
 from sqlalchemy import (
     Boolean,
     Column,
@@ -123,6 +124,11 @@ class BitacoraAuditoria(Base):
 
         if "direccion_ip" in kwargs and "ip_origen" not in kwargs:
             kwargs["ip_origen"] = kwargs.pop("direccion_ip")
+        if kwargs.get("ip_origen"):
+            try:
+                ipaddress.ip_address(str(kwargs["ip_origen"]))
+            except ValueError:
+                kwargs["ip_origen"] = None
         else:
             kwargs.pop("direccion_ip", None)
 
