@@ -7,6 +7,7 @@ from app.routers import (
     consultor,
     credenciales,
     herramientas,
+    ia,
     notificaciones,
     reportes,
     usuarios,
@@ -32,6 +33,7 @@ app.include_router(reportes.router)
 app.include_router(herramientas.router)
 app.include_router(consultor.router)
 app.include_router(usuarios.router)
+app.include_router(ia.router)
 app.include_router(notificaciones.router)
 app.include_router(credenciales.router)
 
@@ -47,6 +49,7 @@ def health_check():
             "herramientas",
             "consultor",
             "usuarios",
+            "ia",
             "notificaciones",
             "credenciales",
         ],
