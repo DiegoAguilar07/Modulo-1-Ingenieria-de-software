@@ -4,6 +4,8 @@ from datetime import datetime, timezone
 import jwt
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, text
+from sqlalchemy.dialects.postgresql import INET, JSONB
+from sqlalchemy.ext.compiler import compiles
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
@@ -12,6 +14,16 @@ from app.database import Base, get_db
 from app.main import app
 from app.models import AsignacionCaso, BitacoraAuditoria, Caso, HerramientaOsint
 from app.services.exportacion import HistorialReporteGenerado
+
+
+@compiles(JSONB, "sqlite")
+def _compilar_jsonb_sqlite(element, compiler, **kw):
+    return "TEXT"
+
+
+@compiles(INET, "sqlite")
+def _compilar_inet_sqlite(element, compiler, **kw):
+    return "VARCHAR(45)"
 
 TEST_DATABASE_URL = os.getenv("DATABASE_URL", "sqlite://")
 
@@ -25,7 +37,6 @@ else:
     engine = create_engine(TEST_DATABASE_URL)
 
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
 
 def override_get_db():
     Base.metadata.create_all(bind=engine)

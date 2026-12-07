@@ -447,7 +447,7 @@ def consultar_auditoria(
             logs.append(
                 {
                     "id_bitacora": f"acc-{r['id_bitacora']}",
-                    "fecha_evento": r["fecha"].isoformat() if r["fecha"] else "",
+                    "fecha_evento": r["fecha"].isoformat() if hasattr(r["fecha"], "isoformat") else (str(r["fecha"]) if r["fecha"] else ""),
                     "id_usuario": r["id_usuario"] or r["usuario"],
                     "modulo": "AUTH / ACCESOS",
                     "accion": r["evento"],
@@ -486,7 +486,7 @@ def consultar_auditoria(
                 logs.append(
                     {
                         "id_bitacora": r["id_bitacora"],
-                        "fecha_evento": r["fecha_evento"].isoformat() if r["fecha_evento"] else "",
+                        "fecha_evento": r["fecha_evento"].isoformat() if hasattr(r["fecha_evento"], "isoformat") else (str(r["fecha_evento"]) if r["fecha_evento"] else ""),
                         "id_usuario": r["id_usuario"],
                         "modulo": r["modulo"],
                         "accion": r["accion"],

@@ -549,7 +549,7 @@ export default function App() {
                     <th className="py-2.5 px-3">Título de Investigación</th>
                     <th className="py-2.5 px-3">Prioridad</th>
                     <th className="py-2.5 px-3">Estatus</th>
-                    <th className="py-2.5 px-3">Investigador</th>
+                    <th className="py-2.5 px-3">Capturista</th>
                     <th className="py-2.5 px-3">Fecha Creación</th>
                   </tr>
                 </thead>
@@ -579,11 +579,11 @@ export default function App() {
                         </td>
                         <td className="py-2.5 px-3 text-slate-300">
                           {c.id_capturista
-                            ? `Investigador #${c.id_capturista}`
+                            ? `Capturista #${c.id_capturista}`
                             : 'Sin asignar'}
                         </td>
                         <td className="py-2.5 px-3 font-mono text-xs text-slate-400">
-                          {String(c.fecha_apertura).slice(0, 16)}
+                          {String(c.fecha_apertura || '').replace('T', ' ').slice(0, 16)}
                         </td>
                       </tr>
                     ))
@@ -597,7 +597,7 @@ export default function App() {
                 <thead className="sticky top-0 bg-slate-950 z-10">
                   <tr className="text-slate-400 border-b border-slate-800 text-xs uppercase">
                     <th className="py-2.5 px-3">ID Capturista</th>
-                    <th className="py-2.5 px-3">Investigador</th>
+                    <th className="py-2.5 px-3">Capturista</th>
                     <th className="py-2.5 px-3">Total Capturas</th>
                     <th className="py-2.5 px-3">SHA-256</th>
                     <th className="py-2.5 px-3">Imágenes</th>
@@ -769,7 +769,7 @@ export default function App() {
                     auditoria.map((log) => (
                       <tr key={log.id_bitacora} className="hover:bg-slate-800/40">
                         <td className="py-2.5 px-3 font-mono text-xs text-slate-400">
-                          {String(log.fecha_evento).slice(0, 19)}
+                          {String(log.fecha_evento || '').replace('T', ' ').slice(0, 19)}
                         </td>
                         <td className="py-2.5 px-3 font-semibold">
                           {log.id_usuario
@@ -788,7 +788,7 @@ export default function App() {
                           {log.entidad || '—'}
                         </td>
                         <td className="py-2.5 px-3 font-mono text-xs text-slate-400">
-                          {log.ip_origen || '—'}
+                          {log.ip_origen ? String(log.ip_origen).replace('/32', '') : '—'}
                         </td>
                       </tr>
                     ))
