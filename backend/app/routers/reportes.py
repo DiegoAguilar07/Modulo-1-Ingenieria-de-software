@@ -1,5 +1,5 @@
 ﻿from app.auth_jwt import requerir_roles
-from datetime import datetime
+from datetime import date, datetime
 from typing import Optional
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import StreamingResponse
@@ -39,9 +39,9 @@ def _consultar_casos_filtrados(
     )
 
     if fecha_inicio:
-        query = query.filter(func.date(Caso.fecha_apertura) >= fecha_inicio)
+        query = query.filter(func.date(Caso.fecha_apertura) >= date.fromisoformat(str(fecha_inicio)[:10]))
     if fecha_fin:
-        query = query.filter(func.date(Caso.fecha_apertura) <= fecha_fin)
+        query = query.filter(func.date(Caso.fecha_apertura) <= date.fromisoformat(str(fecha_fin)[:10]))
     if prioridad:
         query = query.filter(Caso.prioridad == prioridad.upper())
     if estatus:
@@ -500,9 +500,9 @@ def consultar_auditoria(
         else:
             query = db.query(BitacoraAuditoria)
             if fecha_inicio:
-                query = query.filter(func.date(BitacoraAuditoria.fecha_evento) >= fecha_inicio)
+                query = query.filter(func.date(BitacoraAuditoria.fecha_evento) >= date.fromisoformat(str(fecha_inicio)[:10]))
             if fecha_fin:
-                query = query.filter(func.date(BitacoraAuditoria.fecha_evento) <= fecha_fin)
+                query = query.filter(func.date(BitacoraAuditoria.fecha_evento) <= date.fromisoformat(str(fecha_fin)[:10]))
             if id_usuario and id_usuario.strip().isdigit():
                 query = query.filter(BitacoraAuditoria.id_usuario == int(id_usuario.strip()))
             elif id_usuario:
