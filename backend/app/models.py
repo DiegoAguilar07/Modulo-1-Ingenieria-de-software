@@ -101,7 +101,7 @@ class BitacoraAuditoria(Base):
     id_entidad = Column(String(50), nullable=True)
     id_caso = Column(Integer, nullable=True)
     detalle = Column(JSONB, nullable=True)
-    ip_origen = Column(INET, nullable=True)
+    ip_origen = Column(INET().with_variant(String(45), "sqlite"), nullable=True)
 
     def __init__(self, **kwargs):
         if "tipo_evento" in kwargs and "accion" not in kwargs:
